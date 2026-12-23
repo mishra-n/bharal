@@ -1,0 +1,1 @@
+{"coef": [-0.15129222418384947, 0.8662352147506196], "intercept": -0.9938707011040471, "note": "logit(prob_k) = intercept + c0 logit(p_correct) + c1 logit(weight_k), k = 2-5; fitted on the second candidate"}

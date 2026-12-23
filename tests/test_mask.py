@@ -17,7 +17,7 @@ def test_resolve():
 def test_save_keeps_columns_and_backs_up(mask_copy):
     before = Table.read(os.path.join(mask_copy, "0028ie5_spec1D", "0028ie5_objects.fits"))
     m = Mask(os.path.join(mask_copy, "0028ie5"))
-    m.set(3, redshift=0.0908, quality=2, comment="two lines", reviewed=True)
+    m.set(3, redshift=0.1234, quality=2, comment="two lines", reviewed=True)
     m.save_objects()
     after = Table.read(m.objects_file)
     assert after.colnames == list(LEGACY_COLUMNS) + ["quality_auto", "p_correct", "z_source", "reviewed"]

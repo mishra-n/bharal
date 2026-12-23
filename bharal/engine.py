@@ -3,7 +3,7 @@
 Looked for in this order:
   ZAUTO_CMD    a full command, as for the patched old GUI:   <ZAUTO_CMD> MASK_spec1D --out DIR
   ZAUTO_HOME   the engine folder (the one with zauto/, data/, eigenspectra/ inside)
-  a folder zauto_bundle/ or engine_bundle/zauto_bundle/ beside or above this program, or in the current folder
+  zauto_bundle/ in this package
 It is run with ZAUTO_PYTHON if set, else with the Python that runs this program.
 Which method, models and cuts are used is the engine's business: nothing about them is written here.
 """
@@ -21,10 +21,7 @@ RESULTS = ("_zauto.csv", "_zauto_models.fits", "_zauto_features.parquet")
 
 def home():
     """The engine folder, or None"""
-    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    places = [os.environ.get("ZAUTO_HOME", "")]
-    for top in (here, os.path.dirname(here), os.getcwd()):
-        places += [os.path.join(top, "zauto_bundle"), os.path.join(top, "engine_bundle", "zauto_bundle")]
+    places = [os.environ.get("ZAUTO_HOME", ""), os.path.join(os.path.dirname(os.path.abspath(__file__)), "zauto_bundle")]
     return next((os.path.abspath(p) for p in places if p and os.path.isfile(os.path.join(p, SCRIPT))), None)
 
 
@@ -37,7 +34,7 @@ def missing():
     if os.environ.get("ZAUTO_CMD", "").strip():
         return ""
     if home() is None:
-        return "The redshift engine is not on this computer: set ZAUTO_HOME to its folder"
+        return "The redshift engine is missing from this copy of bharal: install it again, or set ZAUTO_HOME to the engine's folder"
     if python() == sys.executable:
         lack = [n for n in ("torch", "lightgbm", "sklearn", "pandas", "pyarrow", "yaml", "h5py") if importlib.util.find_spec(n) is None]
         if lack:

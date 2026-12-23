@@ -72,7 +72,7 @@ def test_both_redshifts_on_the_plots(w):
 
 
 def test_yours_names_the_same_candidate(w):
-    w.go(0)                                                          # 0.0241 by hand, 0.0242 automatic
+    w.go(0)                                                          # a few km/s apart
     own = w.session.rows()[0][-1]
     assert own["own"] and own["near"] == 1 and w.big_state.text() == "yours, agrees"
 

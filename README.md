@@ -15,6 +15,7 @@ bharal is pre-release software (version 0.x). Interfaces may change between vers
 
 ## What it does
 
+- Finds redshifts for a whole mask automatically, with a class, a probability and a quality flag for every object.
 - Lists the candidate redshifts of every object with their probabilities, and draws the best-fit model of each over the
   1D spectrum, with the 2D spectrum above it.
 - Takes one key to confirm a redshift, or to put another candidate on the object.
@@ -22,8 +23,9 @@ bharal is pre-release software (version 0.x). Interfaces may change between vers
 - Compares an existing review with the automatic redshifts and lists the objects where they differ.
 - Opens and saves the files of the [redshifting](https://github.com/sdjohnson-astro/redshifting) GUI, and keeps its keys.
 
-The automatic redshifts come from a separate engine that is **not in this repository**. Without it you can review masks whose
-automatic redshifts were made elsewhere, and fit by hand.
+The automatic redshifts come from an engine in [bharal/zauto_bundle](bharal/zauto_bundle/README.md): template fits, neural
+networks and a ranker, trained on human-reviewed LDSS3 and IMACS spectra. It runs on an ordinary computer, without a GPU, in about
+half a minute for a mask of 143 objects on a laptop. A person confirms every redshift: the program never sets a quality by itself.
 
 ## Installation
 
@@ -32,14 +34,11 @@ Python 3.10 or newer, in an environment of its own:
 ```bash
 git clone https://github.com/mishra-n/bharal.git
 cd bharal
-pip install .
+pip install ".[engine]"
 ```
 
-If you have the engine, `pip install ".[engine]"` adds what it needs, and `ZAUTO_HOME` says where it is:
-
-```bash
-export ZAUTO_HOME=/path/to/zauto_bundle
-```
+The download is about 110 MB, most of it the engine's networks and templates. `pip install .` leaves out PyTorch and the other
+packages the engine needs: enough to fit by hand, and to review masks whose automatic redshifts were made elsewhere.
 
 ## Quick start
 
@@ -80,5 +79,7 @@ objects with another quality, another class, or redshifts more than 200 km/s apa
 ## Acknowledgements
 
 The file formats, keys and PCA fit follow [redshifting](https://github.com/sdjohnson-astro/redshifting) by Sean Johnson, and its
-templates and line list are included ([LICENSE_redshifting](LICENSE_redshifting)). The font is New Computer Modern
+templates and line list are included ([LICENSE_redshifting](LICENSE_redshifting)). The engine also uses the
+[redrock templates](https://github.com/desihub/redrock-templates) of the DESI project
+([licence](bharal/zauto_bundle/LICENSE_redrock_templates.md)). The font is New Computer Modern
 ([LICENSE_NewCM.txt](bharal/data/LICENSE_NewCM.txt)).

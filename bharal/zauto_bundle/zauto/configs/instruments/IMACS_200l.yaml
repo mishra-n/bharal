@@ -1,0 +1,17 @@
+name: IMACS_200l
+loglam0: 3.6435
+npix: 3565
+usable_lo: 5200.0
+usable_hi: 9275.0
+pixel_A: 2.037
+wave_start: 4400.0
+trained_as: ''
+telluric:
+- 7588.0
+- 7684.0
+dloglam: 0.0001
+fwhm_kms: 330        # at 7000 A; measured 12-22 from sky lines: FWHM 7.95 A at 5577 A (427 km/s) to about 7.4 A at 8900 A (255 km/s)
+reader: gui_spec1d
+vacuum: true
+note: written from configs/slit.yaml on 2026-12-22; reproduces the settings the frozen
+  models were trained with

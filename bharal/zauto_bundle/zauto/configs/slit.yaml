@@ -1,0 +1,50 @@
+# Slit spectra (LDSS3, IMACS): lattices, template search ranges and the GUI's own automask.
+data_dir: data
+templates_dir: eigenspectra
+
+# Observed-frame lattices: log10(Angstrom) of the first pixel and number of 1e-4 dex (69 km/s) pixels.
+grids:
+  LDSS3:       {loglam0: 3.5855, npix: 4559}   # 3850 - 10998 A (native step 1.89 A)
+  IMACS_150l:  {loglam0: 3.6902, npix: 3512}   # 4900 - 10998 A (2.63 A)
+  IMACS_200l:  {loglam0: 3.6435, npix: 3565}   # 4400 -  9998 A (2.04 A)
+  IMACS_muggs: {loglam0: 3.6435, npix: 3565}   # same setup as IMACS_200l
+
+# Redshift range searched for each template class.
+class_zrange:
+  galaxy: [-0.011, 1.75]
+  qso:    [-0.011, 4.5]
+  star:   [-0.005, 0.005]
+  latis:  [1.8, 6.7]
+
+# The GUI's "M" key: keep lo..hi, drop the A band and pixels with zero error.
+gui_automask:
+  LDSS3:       {lo: 5000.0, hi: 9800.0}
+  IMACS_150l:  {lo: 5200.0, hi: 9275.0}
+  IMACS_200l:  {lo: 5200.0, hi: 9275.0}
+  IMACS_muggs: {lo: 5200.0, hi: 9275.0}
+  a_band: [7588.0, 7684.0]
+
+# Candidates and evidence (scripts/p1_04_candidates.py).
+evidence:
+  keep_learned: 0.5      # learned automask: keep blocks with p_keep above this
+  keep_strict: 0.7       # second, harder version of the same mask
+  top_k: 5               # deepest chi2 minima kept per class and mask
+  line_sigma_pix: 2.5    # width of an unresolved line on the lattice (about 400 km/s FWHM)
+  finder_snr: 5.0        # emission peaks above this propose extra candidates
+  finder_peaks: 4
+
+# Ranker, p_correct and the 2/1/0 flag (scripts/p1_05_rank.py).
+ranking:
+  match_kms: 500.0           # a redshift is "the same" within this velocity
+  train_tiers: [gold, silver]
+  n_folds: 5                 # CUBS fields are split into this many folds
+  q1_soft_label: 0.83        # chance a single-line redshift is right (from repeat spectra); null leaves single-line out
+  purity_target: 0.99        # automatic 2s must be at least this pure
+  purity_counts: z_agrees    # what "pure" means: z_agrees = same redshift as the human label (secure or
+                             # single-line); secure = human secure at the same redshift (stricter)
+  star_match_by_class: true  # a star labelled star counts as matched whatever its velocity
+  cut_single: 0.5            # automatic 1 needs at least this p_correct
+  feature_snr_em: 4.0        # an emission line counts as a feature above this S/N
+  feature_snr_abs: 3.0       # an absorption feature counts below minus this
+  feature_break: 3.0         # the 4000 A break counts above this significance
+  min_features_secure: 2     # two-key version: features needed for a 2 (stars and quasars exempt)

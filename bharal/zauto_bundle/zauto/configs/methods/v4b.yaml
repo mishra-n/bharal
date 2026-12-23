@@ -1,0 +1,13 @@
+# The first network (better on galaxies: 96.7 % gold alone) proposes and is the main network evidence; network
+# v2 (class output, better on stars, quasars and z > 1.3, worse on galaxies: 92.6 %) adds its class
+# probabilities, its own evidence and three proposals.  Plus Redrock evidence with the archetype check,
+# trimmed chi2, the second extraction from the 2D frames, 2D measurements, combined line evidence.
+masks:
+  soft4: {kind: soft, source: p_soft4}
+  soft1: {kind: soft, source: p_soft1}
+  gui:   {kind: gui}
+nn: {name: nn, proposals: 5, min_p: 0.01}
+nn_extra: [nn2]
+nn_extra_proposals: 3
+evidence_extra: {redrock: true, archetype: true, trimmed: 0.1, second: true}
+flags2d: true

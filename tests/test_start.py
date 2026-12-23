@@ -23,3 +23,14 @@ def test_opens_empty(tmp_path):
     assert app.font().family() == "NewComputerModern"
     for name in ("icon", "logo_light", "logo_dark", "arrow_dark", "check_dark"):
         assert os.path.isfile(theme.picture(name)) and not QtGui.QPixmap(theme.picture(name)).isNull()
+
+
+def test_engine_is_in_the_package(monkeypatch):
+    from bharal import engine
+    for name in ("ZAUTO_HOME", "ZAUTO_CMD", "ZAUTO_PYTHON"):
+        monkeypatch.delenv(name, raising=False)
+    home = engine.home()
+    assert home == os.path.join(os.path.dirname(os.path.abspath(engine.__file__)), "zauto_bundle")
+    assert os.path.isfile(os.path.join(home, "LICENSE_redrock_templates.md"))
+    with open(os.path.join(home, engine.SCRIPT)) as f:
+        assert "--progress" in f.read()

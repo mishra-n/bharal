@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=64"]
+requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -16,6 +16,7 @@ dependencies = ["PySide6-Essentials>=6.5", "pyqtgraph>=0.13.7", "numpy>=1.24", "
 Repository = "https://github.com/mishra-n/bharal"
 
 [project.optional-dependencies]
+# what the automatic redshifts need
 engine = ["torch", "lightgbm", "scikit-learn", "pandas", "pyarrow", "pyyaml", "h5py"]
 test = ["pytest", "lmfit", "corner", "matplotlib"]
 
@@ -26,7 +27,7 @@ bharal = "bharal.main:main"
 packages = ["bharal"]
 
 [tool.setuptools.package-data]
-bharal = ["data/*"]
+bharal = ["data/*", "zauto_bundle/**/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
