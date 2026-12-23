@@ -1,0 +1,4 @@
+NewCM10-Book.otf and NewCM10-Bold.otf are unmodified files of the New Computer Modern fonts, version 8.1.1, by Antonis Tsolomitis,
+https://ctan.org/pkg/newcomputermodern, distributed under the GUST Font License (https://www.gust.org.pl/fonts/licenses/GUST-FONT-LICENSE.txt),
+an instance of the LaTeX Project Public License 1.3c or later. The package's License.txt puts all its fonts under that licence except
+NewCM10-Regular, NewCMUncial and NewCM*Devanagari, none of which is used here.

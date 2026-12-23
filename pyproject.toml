@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bharal"
+version = "0.1.0"
+description = "Review and correct the redshifts of slit masks: automatic candidates, best-fit models, 2D and 1D spectra"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Nishant Mishra"}]
+keywords = ["astronomy", "spectroscopy", "redshifts", "multi-object spectroscopy"]
+dependencies = ["PySide6-Essentials>=6.5", "pyqtgraph>=0.13.7", "numpy>=1.24", "scipy>=1.10", "astropy>=5.3"]
+
+[project.urls]
+Repository = "https://github.com/mishra-n/bharal"
+
+[project.optional-dependencies]
+engine = ["torch", "lightgbm", "scikit-learn", "pandas", "pyarrow", "pyyaml", "h5py"]
+test = ["pytest", "lmfit", "corner", "matplotlib"]
+
+[project.scripts]
+bharal = "bharal.main:main"
+
+[tool.setuptools]
+packages = ["bharal"]
+
+[tool.setuptools.package-data]
+bharal = ["data/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
