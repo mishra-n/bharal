@@ -36,6 +36,8 @@ def reviewed_copy(mask_copy):
 def load_old(name, path):
     """Import a module of the old GUI's folder under another name"""
     import importlib.util
+    if not os.path.isfile(path):
+        pytest.skip("old GUI not here")
     spec = importlib.util.spec_from_file_location(name, path)
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)

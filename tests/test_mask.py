@@ -2,6 +2,7 @@
 import os
 
 import numpy as np
+import pytest
 from astropy.io import fits
 from astropy.table import Table
 
@@ -66,7 +67,10 @@ def test_auto_result(mask_copy):
 
 def test_make_spec1d_equals_old(tmp_path, monkeypatch):
     """The old createSpec1Dfiles, run from its source, against ours"""
-    source = open(os.path.join(PROJECT, "redshifting-fork", "cubs_redshifting.py")).read()
+    old = os.path.join(PROJECT, "redshifting-fork", "cubs_redshifting.py")
+    if not os.path.isfile(old):
+        pytest.skip("old GUI not here")
+    source = open(old).read()
     code = source[source.index("def formatspectrum"):source.index("class ldss3_redshiftgui")]
     rng = np.random.default_rng(1)
     for side in ("old", "new"):
